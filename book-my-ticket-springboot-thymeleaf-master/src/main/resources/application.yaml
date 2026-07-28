@@ -1,0 +1,46 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: book-my-ticket
+  datasource:
+    url: jdbc:mysql://localhost:3306/book-my-ticket?createDatabaseIfNotExist=true
+    username: root
+    password: Nida@2004
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        '[format_sql]': true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: hudanida2020@gmail.com
+    password: avcy wgfn cefp rpft
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+ # spring:
+#   data:
+#     redis:
+#       url: redis://localhost:6379
+
+# TMDB API Configuration
+tmdb:
+  api:
+    key: ${TMDB_API_KEY:}
+admin:
+  email: admin@gmail.com
+  password: admin
+cloudinary:
+  url: cloudinary://327717678976786:C4UKqWS6fuM-Oy0mxhgpuPHpQFA@dchyg99js
+payment:
+  upi:
+    id: 9036534668@ybl
+    name: My Scanner
+    note: Scan to pay for movie ticket

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>My Bookings | BookMyTicket</title>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap"
+	rel="stylesheet">
+
+<style>
+:root {
+	--bg-main: #0f172a;
+	--bg-card: #111827;
+	--border-soft: #1f2937;
+	--text-main: #e5e7eb;
+	--text-muted: #9ca3af;
+	--accent: #e74c3c;
+	--success: #22c55e;
+}
+
+body {
+	font-family: "Poppins", sans-serif;
+	background: radial-gradient(circle at top, #1e293b, var(--bg-main));
+	min-height: 100vh;
+	color: var(--text-main);
+	padding: 30px 15px;
+}
+
+.container {
+	max-width: 1000px;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 900;
+	text-align: center;
+	color: var(--accent);
+	margin-bottom: 40px;
+}
+
+.booking-card {
+	background: linear-gradient(180deg, #111827, #0b1220);
+	border-radius: 18px;
+	border: 1px solid var(--border-soft);
+	padding: 25px;
+	margin-bottom: 25px;
+	box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
+	animation: fadeInUp 0.6s ease;
+}
+
+.movie-title {
+	font-size: 1.5rem;
+	font-weight: 800;
+	color: var(--accent);
+	margin-bottom: 15px;
+}
+
+.detail-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 8px 0;
+	border-bottom: 1px dashed var(--border-soft);
+	font-size: 0.95rem;
+}
+
+.detail-row:last-child {
+	border-bottom: none;
+}
+
+.detail-label {
+	font-weight: 600;
+	color: var(--text-main);
+}
+
+.detail-value {
+	color: var(--text-muted);
+}
+
+.seat-tag {
+	display: inline-block;
+	background: linear-gradient(135deg, #22c55e, #16a34a);
+	color: white;
+	padding: 4px 10px;
+	border-radius: 15px;
+	margin: 2px;
+	font-weight: 600;
+	font-size: 0.8rem;
+}
+
+.qr-thumb {
+	max-width: 80px;
+	border-radius: 8px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.no-bookings {
+	text-align: center;
+	color: var(--text-muted);
+	font-style: italic;
+	font-size: 1.2rem;
+	margin-top: 50px;
+}
+
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (max-width: 768px) {
+	.detail-row {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
+	}
+	.page-title {
+		font-size: 2rem;
+	}
+	.success-alert {
+		padding: 14px 18px;
+	}
+	.success-alert::before {
+		font-size: 1.2rem;
+	}
+}
+
+/* ===== SUCCESS ALERT ===== */
+.success-alert {
+	background: linear-gradient(135deg, #22c55e, #16a34a);
+	color: white;
+	padding: 16px 20px;
+	border-radius: 12px;
+	margin-bottom: 25px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-weight: 600;
+	box-shadow: 0 10px 25px rgba(34, 197, 94, 0.3);
+	animation: slideDown 0.5s ease;
+}
+
+.success-alert::before {
+	content: "✓";
+	font-size: 1.5rem;
+	font-weight: 900;
+}
+
+.action-row {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 1.2rem;
+}
+
+.action-row a {
+	background: var(--accent);
+	color: #fff;
+	padding: 0.8rem 1.4rem;
+	border-radius: 999px;
+	text-decoration: none;
+	font-weight: 700;
+}
+
+.action-row a:hover {
+	opacity: 0.95;
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+	<div class="action-row">
+		<a href="/" class="btn btn-primary">Book Other Movies</a>
+	</div>
+
+	<h1 class="page-title">🎫 My Bookings</h1>
+
+	<!-- SUCCESS ALERT -->
+	<div class="success-alert" th:if="${success != null}">
+		<span th:text="${success}"></span>
+	</div>
+
+	<!-- NO BOOKINGS -->
+	<div class="no-bookings" th:if="${tickets == null or tickets.empty}">
+		No bookings found. <a href="/" style="color: var(--accent);">Book your first movie ticket!</a>
+	</div>
+
+	<!-- BOOKINGS LIST -->
+	<div th:if="${tickets != null and !tickets.empty}">
+
+		<div class="booking-card" th:each="ticket : ${tickets}">
+
+			<h2 class="movie-title" th:text="${ticket.movieName}"></h2>
+
+			<div class="detail-row">
+				<span class="detail-label">Theater</span>
+				<span class="detail-value" th:text="${ticket.theaterName}"></span>
+			</div>
+
+			<div class="detail-row">
+				<span class="detail-label">Screen</span>
+				<span class="detail-value" th:text="${ticket.screenName}"></span>
+			</div>
+
+			<div class="detail-row">
+				<span class="detail-label">Date & Time</span>
+				<span class="detail-value" th:text="${ticket.showDate + ' at ' + ticket.showTiming}"></span>
+			</div>
+
+			<div class="detail-row">
+				<span class="detail-label">Seats</span>
+				<span class="detail-value">
+					<span th:each="seat : ${ticket.seatNumber}" class="seat-tag" th:text="${seat}"></span>
+				</span>
+			</div>
+
+			<div class="detail-row">
+				<span class="detail-label">Total Amount</span>
+				<span class="detail-value" style="color: var(--success); font-weight: 700;">
+					₹ <span th:text="${ticket.ticketPrice * ticket.ticketCount}"></span>
+				</span>
+			</div>
+
+			<div class="detail-row" th:if="${ticket.qrUrl != null}">
+				<span class="detail-label">QR Code</span>
+				<span class="detail-value">
+					<img th:src="${ticket.qrUrl}" alt="QR Code" class="qr-thumb">
+				</span>
+			</div>
+
+			<div class="detail-row">
+				<span class="detail-label"></span>
+				<span class="detail-value">
+					<a th:href="@{/cancel-booking/{id}(id=${ticket.id})}" class="btn btn-danger">Cancel Booking</a>
+				</span>
+			</div>
+
+		</div>
+
+	</div>
+
+</div>
+
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Theater & Show | BookMyTicket</title>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap"
+	rel="stylesheet">
+
+<style>
+:root {
+	--bg-main: #050816;
+	--bg-layer: #0b1632;
+	--bg-card: rgba(18, 28, 60, 0.92);
+	--border-soft: rgba(255, 255, 255, 0.08);
+	--text-main: #eef2ff;
+	--text-muted: #9ca3af;
+	--accent: #5b9cff;
+}
+
+body {
+	font-family: "Poppins", sans-serif;
+	background: radial-gradient(circle at top, #183160 0%, #050816 50%, #02050f 100%);
+	min-height: 100vh;
+	color: var(--text-main);
+	padding: 28px 16px;
+}
+
+.container {
+	max-width: 980px;
+}
+
+.page-title {
+	text-align: center;
+	font-size: 2.6rem;
+	font-weight: 900;
+	margin-bottom: 12px;
+}
+
+.page-subtitle {
+	text-align: center;
+	color: var(--text-muted);
+	margin-bottom: 30px;
+}
+
+/* Theater Card */
+.theater-card {
+	background: linear-gradient(180deg, rgba(15, 24, 50, 0.96), rgba(8, 14, 32, 0.95));
+	border: 1px solid var(--border-soft);
+	border-radius: 24px;
+	padding: 28px;
+	margin-bottom: 24px;
+	box-shadow: 0 28px 72px rgba(0, 0, 0, 0.35);
+	backdrop-filter: blur(14px);
+	animation: fadeInUp 0.6s ease;
+}
+
+/* Theater Name */
+.theater-name {
+	font-size: 1.5rem;
+	font-weight: 900;
+	margin-bottom: 15px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* Show Buttons */
+.show-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.show-time {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin: 6px 6px 0 0;
+	padding: 12px 18px;
+	border-radius: 999px;
+	font-weight: 700;
+	font-size: 0.95rem;
+	text-decoration: none;
+	color: var(--text-main);
+	background: rgba(91, 156, 255, 0.14);
+	border: 1px solid rgba(91, 156, 255, 0.35);
+	transition: all 0.25s ease;
+}
+
+.show-time:hover {
+	background: linear-gradient(135deg, rgba(91, 156, 255, 0.95), rgba(125, 91, 255, 0.95));
+	color: white;
+	transform: translateY(-2px);
+	box-shadow: 0 18px 40px rgba(91, 156, 255, 0.25);
+}
+
+.show-time::before {
+	content: "⏰";
+	margin-right: 8px;
+}
+
+/* No Shows */
+.no-shows {
+	color: var(--text-muted);
+	font-style: italic;
+}
+
+/* Animation */
+@
+keyframes fadeInUp {from { opacity:0;
+	transform: translateY(20px);
+}
+
+to {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+}
+@media ( max-width : 768px) {
+	.theater-name {
+		font-size: 1.3rem;
+	}
+	.show-time {
+		padding: 8px 14px;
+		font-size: 0.85rem;
+	}
+}
+</style>
+</head>
+
+<body>
+
+	<div class="container">
+
+		<div class="page-title">🎭 Select Theater & Show</div>
+		<div class="page-subtitle">Choose a theater and available show time for your movie.</div>
+
+		<!-- THEATERS -->
+		<div th:each="theater : ${theaters.keySet()}">
+
+			<div class="theater-card">
+
+				<div class="theater-name">
+					🏛️ <span th:text="${theater.name}"></span>
+				</div>
+
+				<div class="show-list">
+					<span th:if="${theaters.get(theater).isEmpty()}" class="no-shows">
+						No shows available
+					</span>
+					<a th:each="show : ${theaters.get(theater)}"
+						th:href="'/show-seats/' + ${show.id}" class="show-time"
+						th:text="${show.startTime}"></a>
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

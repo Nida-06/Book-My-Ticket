@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Payment</title>
+
+<style>
+body{
+    text-align:center;
+    margin-top:50px;
+    font-family:Arial;
+}
+
+button{
+    padding:10px 20px;
+    font-size:18px;
+    background-color:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+    margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Scan & Pay</h1>
+
+<img th:src="@{/images/paymentqr.png}" width="300">
+
+<br>
+
+<button onclick="paymentSuccess()">Payment Done</button>
+
+<script>
+function paymentSuccess(){
+    alert("Payment Successful");
+    window.location.href="/success";
+}
+</script>
+
+</body>
+</html>

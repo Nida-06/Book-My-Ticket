@@ -1,0 +1,26 @@
+The following files have been resolved:
+   com.fasterxml.jackson.core:jackson-databind:jar:2.20.1:compile[36m -- module com.fasterxml.jackson.databind[m
+   com.fasterxml.jackson.core:jackson-core:jar:2.20.1:compile[36m -- module com.fasterxml.jackson.core[m
+   com.fasterxml.jackson.core:jackson-annotations:jar:2.20:compile[36m -- module com.fasterxml.jackson.annotation[m
+   com.cloudinary:cloudinary-http5:jar:2.0.0:compile[36m -- module cloudinary.http5[0;1;33m (auto)[m
+   com.cloudinary:cloudinary-taglib:jar:2.0.0:compile[36m -- module cloudinary.taglib[0;1;33m (auto)[m
+   org.springframework.boot:spring-boot-starter-data-jpa:jar:4.0.0:compile[36m -- module spring.boot.starter.data.jpa[0;1m [auto][m
+   org.springframework.boot:spring-boot-starter-data-redis:jar:4.0.0:compile[36m -- module spring.boot.starter.data.redis[0;1m [auto][m
+   org.springframework.boot:spring-boot-starter-mail:jar:4.0.0:compile[36m -- module spring.boot.starter.mail[0;1m [auto][m
+   org.springframework.boot:spring-boot-starter-thymeleaf:jar:4.0.0:compile[36m -- module spring.boot.starter.thymeleaf[0;1m [auto][m
+   org.springframework.boot:spring-boot-starter-validation:jar:4.0.0:compile[36m -- module spring.boot.starter.validation[0;1m [auto][m
+   org.springframework.boot:spring-boot-starter-webflux:jar:4.0.0:compile[36m -- module spring.boot.starter.webflux[0;1m [auto][m
+   org.springframework.boot:spring-boot-starter-webmvc:jar:4.0.0:compile[36m -- module spring.boot.starter.webmvc[0;1m [auto][m
+   org.springframework.boot:spring-boot-devtools:jar:4.0.0:runtime (optional)[36m -- module spring.boot.devtools[0;1m [auto][m
+   com.mysql:mysql-connector-j:jar:9.5.0:runtime[36m -- module mysql.connector.j[0;1;33m (auto)[m
+   org.projectlombok:lombok:jar:1.18.42:compile (optional)[36m -- module lombok[m
+   org.springframework.boot:spring-boot-starter-data-jpa-test:jar:4.0.0:test[36m -- module spring.boot.starter.data.jpa.test[0;1m [auto][m
+   org.springframework.boot:spring-boot-starter-data-redis-test:jar:4.0.0:test[36m -- module spring.boot.starter.data.redis.test[0;1m [auto][m
+   org.springframework.boot:spring-boot-starter-mail-test:jar:4.0.0:test[36m -- module spring.boot.starter.mail.test[0;1m [auto][m
+   org.springframework.boot:spring-boot-starter-thymeleaf-test:jar:4.0.0:test[36m -- module spring.boot.starter.thymeleaf.test[0;1m [auto][m
+   org.springframework.boot:spring-boot-starter-validation-test:jar:4.0.0:test[36m -- module spring.boot.starter.validation.test[0;1m [auto][m
+   org.springframework.boot:spring-boot-starter-webmvc-test:jar:4.0.0:test[36m -- module spring.boot.starter.webmvc.test[0;1m [auto][m
+   com.razorpay:razorpay-java:jar:1.4.8:compile[36m -- module razorpay.java[0;1;33m (auto)[m
+   com.google.zxing:core:jar:3.5.3:compile[36m -- module com.google.zxing[0;1m [auto][m
+   com.google.zxing:javase:jar:3.5.3:compile[36m -- module com.google.zxing.javase[0;1m [auto][m
+

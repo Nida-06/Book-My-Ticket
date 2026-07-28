@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Bookings</title>
+
+<style>
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Arial;
+    padding:40px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.card{
+    background:#111827;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+}
+
+h1{
+    color:#ff5a5f;
+}
+
+select{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Select Movie & Theater</h1>
+
+<div class="card">
+
+<h2>Movies</h2>
+
+<form action="/confirm-booking-page" method="post">
+
+    <div class="card">
+
+        <h2>Movies</h2>
+
+        <select name="movieId" required>
+            <option value="">Select Movie</option>
+
+            <option th:each="movie : ${movies}"
+                    th:value="${movie.id}"
+                    th:text="${movie.name}">
+            </option>
+        </select>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Theaters</h2>
+
+        <select name="theaterId" required>
+            <option value="">Select Theater</option>
+
+            <option th:each="theater : ${theaters}"
+                    th:value="${theater.id}"
+                    th:text="${theater.name}">
+            </option>
+        </select>
+
+    </div>
+
+    <br>
+
+    <button type="submit"
+            style="padding:12px 25px;
+                   background:#ff5a5f;
+                   color:white;
+                   border:none;
+                   border-radius:8px;
+                   cursor:pointer;">
+        Book Ticket
+    </button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>
