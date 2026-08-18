@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import org.springframework.ui.Model;
 import com.google.zxing.WriterException;
 import com.jsp.book.dto.LoginDto;
 import com.jsp.book.dto.MovieDto;
@@ -34,12 +33,18 @@ import lombok.RequiredArgsConstructor;
 public class UserController {
 
 	private final UserService userService;
+	
 
 	/* ---------- Common ---------- */
 
 	@GetMapping({ "/", "/main" })
 	public String loadMain(ModelMap model) {
 		return userService.loadMain(model);
+	}
+
+	public UserController(UserService userService) {
+		super();
+		this.userService = userService;
 	}
 
 	@GetMapping("/login")

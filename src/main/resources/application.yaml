@@ -37,7 +37,7 @@ app:
 # TMDB API Configuration
 tmdb:
   api:
-    key: ${TMDB_API_KEY:}
+    key: 67d9376336f8ac06e0aec28ff549a819
 admin:
   email: admin@gmail.com
   password: admin

@@ -1,5 +1,7 @@
 package com.jsp.book.util;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -7,33 +9,44 @@ import org.springframework.stereotype.Component;
 import com.jsp.book.entity.User;
 import com.jsp.book.repository.UserRepository;
 
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-
 @Component
-@RequiredArgsConstructor
-@Slf4j
 public class AdminRegistration implements CommandLineRunner {
 
-	@Value("${admin.email}")
-	private String adminEmail;
+    private static final Logger log =
+            LoggerFactory.getLogger(AdminRegistration.class);
 
-	@Value("${admin.password}")
-	private String adminPassword;
+    @Value("${admin.email}")
+    private String adminEmail;
 
-	private final UserRepository userRepository;
+    @Value("${admin.password}")
+    private String adminPassword;
 
-	@Override
-	public void run(String... args) {
+    private final UserRepository userRepository;
 
-		if (userRepository.existsByEmail(adminEmail)) {
-			log.info("Admin already exists");
-			return;
-		}
+    public AdminRegistration(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
-		User adminUser = new User(null, "ADMIN", adminEmail, 0L, AES.encrypt(adminPassword), "ADMIN", false);
+    @Override
+    public void run(String... args) {
 
-		userRepository.save(adminUser);
-		log.info("Admin registration successful");
-	}
+        if (userRepository.existsByEmail(adminEmail)) {
+            log.info("Admin already exists");
+            return;
+        }
+
+        User adminUser = new User(
+                null,
+                "ADMIN",
+                adminEmail,
+                0L,
+                AES.encrypt(adminPassword),
+                "ADMIN",
+                false
+        );
+
+        userRepository.save(adminUser);
+
+        log.info("Admin registration successful");
+    }
 }

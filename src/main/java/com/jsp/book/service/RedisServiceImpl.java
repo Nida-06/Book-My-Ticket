@@ -25,6 +25,12 @@ public class RedisServiceImpl implements RedisService {
 	private static final Duration TICKET_TTL = Duration.ofMinutes(15);
 
 	private final RedisTemplate<String, Object> redisTemplate;
+	
+
+	public RedisServiceImpl(RedisTemplate<String, Object> redisTemplate) {
+		super();
+		this.redisTemplate = redisTemplate;
+	}
 
 	@Override
 	@Async

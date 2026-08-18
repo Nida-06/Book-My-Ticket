@@ -5,11 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
-import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Data
 @NoArgsConstructor
 public class Theater {
 
@@ -31,4 +29,53 @@ public class Theater {
 	private String imageLocation;
 
 	private Integer screenCount;
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getAddress() {
+		return address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
+
+	public String getLocationLink() {
+		return locationLink;
+	}
+
+	public void setLocationLink(String locationLink) {
+		this.locationLink = locationLink;
+	}
+
+	public String getImageLocation() {
+		return imageLocation;
+	}
+
+	public void setImageLocation(String imageLocation) {
+		this.imageLocation = imageLocation;
+	}
+
+	public Integer getScreenCount() {
+		return screenCount;
+	}
+
+	public void setScreenCount(Integer screenCount) {
+		this.screenCount = screenCount;
+	}
+	
 }

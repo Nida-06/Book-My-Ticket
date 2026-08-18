@@ -11,4 +11,13 @@ public class SeatLayoutForm {
 
 	@NotEmpty(message = "* Seat layout cannot be empty")
 	private List<SeatRowDto> rows = new ArrayList<>();
+
+	public List<SeatRowDto> getRows() {
+		return rows;
+	}
+
+	public void setRows(List<SeatRowDto> rows) {
+		this.rows = rows;
+	}
+	
 }

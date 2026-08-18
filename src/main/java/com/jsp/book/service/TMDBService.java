@@ -12,17 +12,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class TMDBService {
 
-    private final RestTemplate restTemplate;
+	private final RestTemplate restTemplate;
+    private final String apiKey;
 
-    @Value("${tmdb.api.key:}")
-    private String apiKey;
+    public TMDBService(
+            RestTemplate restTemplate,
+            @Value("${tmdb.api.key}") String apiKey) {
 
-    private static final String TMDB_BASE_URL = "https://api.themoviedb.org/3";
-    private static final String TMDB_IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
+        this.restTemplate = restTemplate;
+        this.apiKey = apiKey;
+    }
 
+    private static final String TMDB_BASE_URL =
+            "https://api.themoviedb.org/3";
+
+    private static final String TMDB_IMAGE_BASE_URL =
+            "https://image.tmdb.org/t/p/w500";
     public List<TMDBMovie> getPopularMovies() {
         if (apiKey == null || apiKey.isEmpty()) {
             // Return empty list if no API key

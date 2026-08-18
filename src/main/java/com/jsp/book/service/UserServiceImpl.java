@@ -1,6 +1,6 @@
 package com.jsp.book.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
 import com.jsp.book.repository.BookedTicketRepository;
 import java.io.IOException;
 import java.net.URLEncoder;
@@ -54,7 +54,6 @@ import com.jsp.book.repository.ShowSeatRepository;
 import com.jsp.book.repository.TheaterRepository;
 import com.jsp.book.repository.TicketRepository;
 import com.jsp.book.repository.UserRepository;
-import com.jsp.book.repository.BookedTicketRepository;
 import com.jsp.book.util.AES;
 import com.jsp.book.util.CloudinaryHelper;
 import com.jsp.book.util.EmailHelper;
@@ -89,6 +88,41 @@ public class UserServiceImpl implements UserService {
 	private final CloudinaryHelper cloudinaryHelper;
 	private final QrHelper qrHelper;
 	private final TMDBService tmdbService;
+	
+
+	public UserServiceImpl(
+	        UserRepository userRepository,
+	        TheaterRepository theaterRepository,
+	        ScreenRepository screenRepository,
+	        MovieRepository movieRepository,
+	        ShowRepository showRepository,
+	        SeatRepository seatRepository,
+	        ShowSeatRepository showSeatRepository,
+	        TicketRepository ticketRepository,
+	        BookedTicketRepository bookedTicketRepository,
+	        SecureRandom secureRandom,
+	        EmailHelper emailHelper,
+	        RedisService redisService,
+	        CloudinaryHelper cloudinaryHelper,
+	        QrHelper qrHelper,
+	        TMDBService tmdbService) {
+		super();
+		this.userRepository = userRepository;
+		this.theaterRepository = theaterRepository;
+		this.screenRepository = screenRepository;
+		this.movieRepository = movieRepository;
+		this.showRepository = showRepository;
+		this.seatRepository = seatRepository;
+		this.showSeatRepository = showSeatRepository;
+		this.ticketRepository = ticketRepository;
+		this.bookedTicketRepository = bookedTicketRepository;
+		this.secureRandom = secureRandom;
+		this.emailHelper = emailHelper;
+		this.redisService = redisService;
+		this.cloudinaryHelper = cloudinaryHelper;
+		this.qrHelper = qrHelper;
+		this.tmdbService = tmdbService;
+	}
 
 	@Value("${payment.upi.id:bookmyticket@upi}")
 	private String upiId;

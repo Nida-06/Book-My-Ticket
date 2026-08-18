@@ -23,4 +23,44 @@ public class ShowDto {
 
 	@NotNull(message = "* Screen is Required")
 	private Long screenId;
+
+	public LocalDate getShowDate() {
+		return showDate;
+	}
+
+	public void setShowDate(LocalDate showDate) {
+		this.showDate = showDate;
+	}
+
+	public LocalTime getStartTime() {
+		return startTime;
+	}
+
+	public void setStartTime(LocalTime startTime) {
+		this.startTime = startTime;
+	}
+
+	public Long getMovieId() {
+		return movieId;
+	}
+
+	public void setMovieId(Long movieId) {
+		this.movieId = movieId;
+	}
+
+	public Double getTicketPrice() {
+		return ticketPrice;
+	}
+
+	public void setTicketPrice(Double ticketPrice) {
+		this.ticketPrice = ticketPrice;
+	}
+
+	public Long getScreenId() {
+		return screenId;
+	}
+
+	public void setScreenId(Long screenId) {
+		this.screenId = screenId;
+	}
 }

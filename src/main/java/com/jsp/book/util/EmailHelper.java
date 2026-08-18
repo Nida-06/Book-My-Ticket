@@ -21,6 +21,14 @@ public class EmailHelper {
 
 	private final JavaMailSender mailSender;
 	private final TemplateEngine templateEngine;
+	
+
+	public EmailHelper(JavaMailSender mailSender, TemplateEngine templateEngine) {
+		super();
+		this.mailSender = mailSender;
+		this.templateEngine = templateEngine;
+	}
+
 
 	@Async
 	public void sendOtp(int otp, String name, String email) {
